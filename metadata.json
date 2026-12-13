@@ -1,0 +1,6 @@
+{
+  "name": "Văn Việt THCS",
+  "description": "Nền tảng hỗ trợ học tập Ngữ văn THCS (Lớp 6–9) tích hợp bài giảng, trắc nghiệm tự động chấm điểm, thống kê tiến độ và hệ thống quản trị giáo viên.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

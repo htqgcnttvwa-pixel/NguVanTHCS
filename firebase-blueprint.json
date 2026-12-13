@@ -1,0 +1,319 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Tài khoản người dùng (học sinh hoặc giáo viên) và thông tin lớp học.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "teacher"]
+        },
+        "grade": {
+          "type": "number",
+          "description": "Khối lớp THCS (6, 7, 8, 9)"
+        },
+        "className": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "grade", "className", "createdAt", "updatedAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Bài giảng Ngữ văn THCS kèm nội dung phân đoạn và ghi chú trọng tâm.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "grade": {
+          "type": "number",
+          "description": "Khối lớp (6, 7, 8, 9)"
+        },
+        "topic": {
+          "type": "string",
+          "enum": ["doc-hieu", "tieng-viet", "tap-lam-van"]
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "readingMinutes": {
+          "type": "number"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "sections": {
+          "type": "array",
+          "description": "Danh sách đoạn bài giảng gồm heading, body, isVerse"
+        },
+        "keyNotes": {
+          "type": "array",
+          "description": "Danh sách ghi chú trọng tâm bài học"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "attachmentType": {
+          "type": "string",
+          "enum": ["none", "docx", "pptx"]
+        },
+        "attachmentName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "grade",
+        "topic",
+        "authorName",
+        "readingMinutes",
+        "summary",
+        "sections",
+        "keyNotes",
+        "isPublished",
+        "attachmentType",
+        "attachmentName",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "Bài tập trắc nghiệm Ngữ văn có đồng hồ đếm ngược và giải thích đáp án.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "grade": {
+          "type": "number"
+        },
+        "topic": {
+          "type": "string",
+          "enum": ["doc-hieu", "tieng-viet", "tap-lam-van"]
+        },
+        "lessonId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "questionCount": {
+          "type": "number"
+        },
+        "questions": {
+          "type": "array",
+          "description": "Danh sách câu hỏi gồm prompt, quote, options[4], correctIndex, explanation"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "grade",
+        "topic",
+        "lessonId",
+        "durationMinutes",
+        "questionCount",
+        "questions",
+        "isPublished",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Ghi nhận trạng thái hoàn thành bài giảng của học sinh.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lessonId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grade": {
+          "type": "number"
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "lessonId", "grade", "completed", "completedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Lịch sử làm bài và điểm số trắc nghiệm của học sinh.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "studentGrade": {
+          "type": "number"
+        },
+        "quizId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "quizTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "quizGrade": {
+          "type": "number"
+        },
+        "quizTopic": {
+          "type": "string",
+          "enum": ["doc-hieu", "tieng-viet", "tap-lam-van"]
+        },
+        "score": {
+          "type": "number"
+        },
+        "correctCount": {
+          "type": "number"
+        },
+        "totalQuestions": {
+          "type": "number"
+        },
+        "durationSeconds": {
+          "type": "number"
+        },
+        "answers": {
+          "type": "array",
+          "description": "Danh sách chỉ số phương án học sinh đã chọn (-1 nếu bỏ trống)"
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "studentName",
+        "studentGrade",
+        "quizId",
+        "quizTitle",
+        "quizGrade",
+        "quizTopic",
+        "score",
+        "correctCount",
+        "totalQuestions",
+        "durationSeconds",
+        "answers",
+        "submittedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Hồ sơ học sinh và giáo viên, phân quyền theo role."
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Kho bài giảng Ngữ văn THCS (Khối 6-9)."
+    },
+    "/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/Quiz" },
+      "description": "Kho bài tập trắc nghiệm tương tác kèm giải thích."
+    },
+    "/lessonProgress/{progressId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Tiến độ đọc bài giảng của từng học sinh."
+    },
+    "/quizAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/QuizAttempt" },
+      "description": "Lịch sử các lần làm bài trắc nghiệm và kết quả chấm điểm."
+    }
+  }
+}
